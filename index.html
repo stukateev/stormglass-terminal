@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stormglass Labs Terminal</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-color: #0f141c;
+            --surface-color: #1a2332;
+            --accent-color: #00ffcc;
+            --text-color: #ffffff;
+            --text-secondary: #8da2bb;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .header {
+            margin-bottom: 24px;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 12px;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .form-group {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        textarea {
+            width: 100%;
+            flex-grow: 1;
+            background-color: var(--surface-color);
+            border: 1px solid #2c3b50;
+            border-radius: 8px;
+            padding: 14px;
+            color: var(--text-color);
+            font-size: 15px;
+            resize: none;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        /* Кастомная кнопка (хотя мы задействуем и Главную кнопку Telegram) */
+        .submit-btn {
+            background-color: var(--accent-color);
+            color: #000000;
+            border: none;
+            border-radius: 8px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 255, 204, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Stormglass Labs</h1>
+        <p>Шлюз шифрованной связи: Создание кастомного запроса</p>
+    </div>
+
+    <div class="form-group">
+        <label for="question-input">Текст запроса к Главному Инженеру:</label>
+        <textarea id="question-input" placeholder="Введите ваш вопрос или сообщение..."></textarea>
+    </div>
+
+    <button class="submit-btn" id="send-btn">Отправить пакет</button>
+
+    <script>
+        // Инициализация WebApp
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Расширяем на весь экран
+
+        // Настраиваем цвета под тему Telegram (опционально, у нас свой Стелс-дизайн)
+        tg.ready();
+
+        const input = document.getElementById('question-input');
+        const btn = document.getElementById('send-btn');
+
+        // Функция отправки данных
+        function sendDataToBot() {
+            const text = input.value.trim();
+            if (!text) {
+                tg.showAlert("Запрос не может быть пустым.");
+                return;
+            }
+
+            // Передаем строку обратно в бот. Метод sendData имитирует текстовое сообщение от пользователя
+            tg.sendData(text); 
+            tg.close(); // Закрываем WebApp окно
+        }
+
+        btn.addEventListener('click', sendDataToBot);
+    </script>
+</body>
+</html>
